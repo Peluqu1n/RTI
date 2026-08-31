@@ -1,1 +1,60 @@
-const products=[{id:1,name:'Collar Lila Aurora',cat:'collares',price:8500,icon:'💜'},{id:2,name:'Pulsera Violeta',cat:'pulseras',price:6500,icon:'🪻'},{id:3,name:'Aros Flor',cat:'aros',price:7200,icon:'🌸'},{id:4,name:'Collar Estrella',cat:'collares',price:9900,icon:'⭐'},{id:5,name:'Pulsera Amatista',cat:'pulseras',price:7800,icon:'🔮'},{id:6,name:'Aros Lila Pearl',cat:'aros',price:8900,icon:'🦪'},{id:7,name:'Collar Violeta',cat:'collares',price:10500,icon:'✨'},{id:8,name:'Pulsera Delicada',cat:'pulseras',price:5900,icon:'💫'}];let cart=JSON.parse(localStorage.getItem('ri-cart')||'[]');const money=n=>'$'+n.toLocaleString('es-AR');const grid=document.getElementById('grid');function render(f='todos'){const a=f==='todos'?products:products.filter(p=>p.cat===f);grid.innerHTML=a.map(p=>`<article class="product"><div class="pimg">${p.icon}</div><div class="pinfo"><span class="tag">${p.cat}</span><h3>${p.name}</h3><div class="prow"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">+</button></div></div></article>`).join('')}function add(id){const p=products.find(x=>x.id===id),i=cart.find(x=>x.id===id);i?i.qty++:cart.push({...p,qty:1});save();open()}function remove(id){cart=cart.filter(x=>x.id!==id);save()}function save(){localStorage.setItem('ri-cart',JSON.stringify(cart));renderCart()}function renderCart(){let c=cart.reduce((a,x)=>a+x.qty,0),t=cart.reduce((a,x)=>a+x.price*x.qty,0);document.getElementById('cartCount').textContent=c;document.getElementById('cartTotal').textContent=money(t);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><div class="mini">${x.icon}</div><div><h4>${x.name}</h4><p>${x.qty} × ${money(x.price)}</p></div><button class="remove" onclick="remove(${x.id})">Eliminar</button></div>`).join(''):'<div class="empty">Tu carrito está vacío.<br><br>Agregá tus accesorios favoritos ♡</div>'}function open(){cartEl.classList.add('open');overlay.classList.add('show')}function close(){cartEl.classList.remove('open');overlay.classList.remove('show')}const cartEl=document.getElementById('cart'),overlay=document.getElementById('overlay');document.getElementById('openCart').onclick=open;document.getElementById('closeCart').onclick=close;overlay.onclick=close;document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelector('.filters .active').classList.remove('active');b.classList.add('active');render(b.dataset.filter)});document.getElementById('checkout').onclick=()=>{if(!cart.length)return alert('Tu carrito está vacío.');const text=cart.map(x=>`${x.qty}x ${x.name} - ${money(x.price*x.qty)}`).join('%0A');window.open(`https://wa.me/?text=Hola%20R%26I%20Creaciones%2C%20quiero%20hacer%20este%20pedido%3A%0A${text}%0A%0ATotal%3A%20${money(cart.reduce((a,x)=>a+x.price*x.qty,0))}`,'_blank')};render();renderCart();
+const products=[
+{id:1,name:"Collar Aura Lila",cat:"collares",price:8500,icon:"💜"},
+{id:2,name:"Collar Estrella",cat:"collares",price:9900,icon:"✦"},
+{id:3,name:"Pulsera Violeta",cat:"pulseras",price:6500,icon:"🪻"},
+{id:4,name:"Pulsera Amatista",cat:"pulseras",price:7800,icon:"🔮"},
+{id:5,name:"Aros Flor",cat:"aros",price:7200,icon:"🌸"},
+{id:6,name:"Aros Pearl Lila",cat:"aros",price:8900,icon:"◈"},
+{id:7,name:"Anillo Luna",cat:"anillos",price:7500,icon:"☾"},
+{id:8,name:"Anillo Brillo",cat:"anillos",price:8200,icon:"💍"}
+];
+let cart=JSON.parse(localStorage.getItem("rti_cart")||"[]");
+const $=s=>document.querySelector(s);
+const money=n=>"$"+Number(n).toLocaleString("es-AR");
+function renderProducts(category="todos"){
+ const list=category==="todos"?products:products.filter(p=>p.cat===category);
+ $("#products").innerHTML=list.map(p=>`
+ <article class="product">
+  <div class="product-image"><span class="product-icon">${p.icon}</span></div>
+  <div class="product-info">
+   <span class="product-category">${p.cat}</span>
+   <h3>${p.name}</h3>
+   <div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" data-add="${p.id}" aria-label="Agregar ${p.name}">+</button></div>
+  </div>
+ </article>`).join("");
+ document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>add(b.dataset.add)));
+}
+function add(id){
+ const p=products.find(x=>x.id==id), existing=cart.find(x=>x.id==id);
+ existing?existing.qty++:cart.push({...p,qty:1});
+ save(); openCart(); showToast("Agregado al carrito ♡");
+}
+function remove(id){cart=cart.filter(x=>x.id!=id);save();}
+function save(){localStorage.setItem("rti_cart",JSON.stringify(cart));renderCart();}
+function renderCart(){
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ $("#cartBadge").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ $("#cartTotal").textContent=money(total);
+ $("#cartBody").innerHTML=cart.length?cart.map(x=>`
+ <div class="cart-item">
+  <div class="cart-mini">${x.icon}</div>
+  <div><h4>${x.name}</h4><p>${x.qty} × ${money(x.price)}</p></div>
+  <button class="remove" data-remove="${x.id}">Eliminar</button>
+ </div>`).join(""):`<div class="empty-cart">Tu carrito está vacío.<br><br>Elegí tus accesorios favoritos y aparecerán acá. ♡</div>`;
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>remove(b.dataset.remove));
+}
+function openCart(){$("#cartPanel").classList.add("open");$("#backdrop").classList.add("show");document.body.style.overflow="hidden"}
+function closeCart(){$("#cartPanel").classList.remove("open");$("#backdrop").classList.remove("show");document.body.style.overflow=""}
+function showToast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+$("#cartBtn").onclick=openCart;$("#closeCart").onclick=closeCart;$("#backdrop").onclick=closeCart;
+$("#menuBtn").onclick=()=>$("#nav").classList.toggle("open");
+document.querySelectorAll(".nav a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");renderProducts(b.dataset.category)});
+$("#checkout").onclick=()=>{
+ if(!cart.length){showToast("Tu carrito está vacío");return}
+ const lines=cart.map(x=>`${x.qty}x ${x.name} - ${money(x.price*x.qty)}`).join("\n");
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const msg=`Hola RTI Creaciones, quiero hacer este pedido:\n\n${lines}\n\nTotal: ${money(total)}`;
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");
+};
+renderProducts();renderCart();
