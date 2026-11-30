@@ -55,7 +55,7 @@
 </footer>
 <div class="modalback" id="cartModal"><aside class="drawer"><div class="drawerhead"><h2>Tu carrito</h2><button class="close" id="closeCart">✕</button></div><div id="cartItems" class="cartitems"></div><div class="carttotal"><span>Total estimado</span><span id="cartTotal">$0</span></div><p class="admin-note">El pedido se confirma por WhatsApp. El precio final y la entrega se coordinan con RTI3D.</p><button class="btn primary" style="width:100%;margin-top:14px" id="checkout">Enviar pedido por WhatsApp</button></aside></div><div class="toast" id="toast"></div>
 <script>
-const WHATSAPP_NUMBER="5490000000000"; // Reemplazar por tu número con código de país, sin + ni espacios.
+const WHATSAPP_NUMBER="5493794267972"; // Reemplazar por tu número con código de país, sin + ni espacios.
 const INSTAGRAM_URL="https://instagram.com/"; // Reemplazar con tu perfil.
 const money=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(n);
 const demo=[
@@ -79,12 +79,12 @@ function changeQty(id,d){let item=cart.find(x=>x.id===id);if(!item)return;item.q
 function renderCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);let items=cart.map(x=>({...x,p:products.find(p=>p.id===x.id)})).filter(x=>x.p);document.getElementById("cartItems").innerHTML=items.length?items.map(x=>`<div class="cartitem"><img src="${esc(x.p.image)}" alt=""><div><h4>${esc(x.p.name)}</h4><small>${money(x.p.price)} c/u</small><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${x.id},1)">+</button></div></div><strong>${money(x.p.price*x.qty)}</strong></div>`).join(""):`<div class="empty">Tu carrito está vacío.</div>`;document.getElementById("cartTotal").textContent=money(items.reduce((s,x)=>s+x.p.price*x.qty,0))}
 function openCart(){document.getElementById("cartModal").classList.add("open")}function closeCart(){document.getElementById("cartModal").classList.remove("open")}
 function orderText(){let rows=cart.map(x=>{let p=products.find(p=>p.id===x.id);return p?`${x.qty} x ${p.name} — ${money(p.price*x.qty)}`:""}).filter(Boolean);let total=cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0);return `Hola RTI3D! Quiero consultar por este pedido:\n${rows.join("\n")}\nTotal estimado: ${money(total)}\n¿Me confirman disponibilidad y entrega?`}
-function whatsapp(text){if(WHATSAPP_NUMBER==="5490000000000"){toast("Configurá tu número de WhatsApp en el código primero");return}window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank")}
+function whatsapp(text){if(WHATSAPP_NUMBER==="5493794267972"){toast("Configurá tu número de WhatsApp en el código primero");return}window.open("https://wa.me/"+5493794267972+"?text="+encodeURIComponent(text),"_blank")}
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2300)}
 document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;document.getElementById("cartModal").onclick=e=>{if(e.target.id==="cartModal")closeCart()};document.getElementById("checkout").onclick=()=>{if(!cart.length){toast("El carrito está vacío");return}whatsapp(orderText())};
 document.getElementById("search").addEventListener("input",renderProducts);
 document.getElementById("customForm").addEventListener("submit",e=>{e.preventDefault();let n=document.getElementById("custName").value,i=document.getElementById("custItem").value,d=document.getElementById("custDesc").value;whatsapp(`Hola RTI3D! Soy ${n} y quiero consultar por un personalizado: ${i}.\nDetalles: ${d||"Sin detalles por ahora."}`)});
-document.getElementById("whatsappLink").href=WHATSAPP_NUMBER==="5490000000000"?"#":"https://wa.me/"+WHATSAPP_NUMBER;document.getElementById("whatsappLink").onclick=e=>{if(WHATSAPP_NUMBER==="5490000000000"){e.preventDefault();toast("Configurá tu WhatsApp en el código primero")}};
+document.getElementById("whatsappLink").href=WHATSAPP_NUMBER==="5493794267972"?"#":"https://wa.me/"+5493794267972;document.getElementById("whatsappLink").onclick=e=>{if(WHATSAPP_NUMBER==="5493794267972"){e.preventDefault();toast("Configurá tu WhatsApp en el código primero")}};
 document.getElementById("instagramLink").href=INSTAGRAM_URL;
 function renderAdmin(){document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="adminrow"><span>${esc(p.name)} · ${money(p.price)}</span><button class="smallbtn" onclick="deleteProduct(${p.id})">Eliminar</button></div>`).join("")}
 function deleteProduct(id){products=products.filter(p=>p.id!==id);cart=cart.filter(c=>c.id!==id);save();renderProducts();renderCart();renderAdmin()}
